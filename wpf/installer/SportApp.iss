@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId=SportApp.Exam.Egorov
 AppName=SportApp Egorov
-AppVersion=1.1.0
+AppVersion=1.2.0
 DefaultDirName={localappdata}\Programs\SportApp.Egorov
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -26,9 +26,7 @@ Source: "..\publish\app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdir
 
 [Icons]
 Name: "{autoprograms}\SportApp Egorov"; Filename: "{app}\App.exe"
-Name: "{autoprograms}\SportApp Egorov - демонстрация"; Filename: "{app}\App.exe"; Parameters: "--demo"
 Name: "{autodesktop}\SportApp Egorov"; Filename: "{app}\App.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\App.exe"; Description: "{cm:LaunchProgram,SportApp Egorov}"; Flags: nowait postinstall skipifsilent
-Filename: "{app}\App.exe"; Parameters: "--demo"; Description: "Запустить SportApp Egorov в режиме демонстрации"; Flags: nowait postinstall skipifsilent unchecked

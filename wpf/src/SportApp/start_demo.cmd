@@ -1,2 +1,2 @@
 @echo off
-start "" "%~dp0App.exe" --demo
+start "" "%~dp0App.exe"

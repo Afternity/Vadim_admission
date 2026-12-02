@@ -1,22 +1,25 @@
 # Допуск к полугодовому экзамену
 
-Егоров Вадим Викторович, исп-13.
+[Краткое описание (PDF)](about/about.pdf) · [Markdown](about/about.md)
 
-[Краткое описание работы и запуск (PDF)](about/about.pdf) · [Версия Markdown](about/about.md)
+## Приложение WPF
 
-## WPF
+В каталоге есть фильтр по позиции, отдельный состав команд и выгрузка отчёта в Excel и CSV.
 
-Бирюзовая тема, фильтр по позиции игрока и счётчик видимых записей. Фильтр работает вместе с поиском и выбором команды.
+Откройте wpf/publish/app/App.exe или запустите установщик wpf/publish/SportApp-Egorov-setup.exe. Для переноса скопируйте папку app целиком.
 
-Для показа без SQL Server запустите [start_demo.cmd](wpf/publish/app/start_demo.cmd). Демонстрационные данные хранятся в `%LOCALAPPDATA%\SportApp.Egorov\Demo\Sport.demo.positions.db`. Для запуска из Visual Studio откройте [App.slnx](wpf/App.slnx). Обычный запуск подключается к локальной базе `Sport` в SQL Server с Windows-аутентификацией.
+При запуске приложение использует SQLite. База хранится в %LOCALAPPDATA%\SportApp.Egorov\Demo\Sport.demo.positions.db. Если файла нет, приложение создаёт его и добавляет учебные данные.
 
-[Дополнения WPF](wpf/upgrade.md) · [Пример базового задания](parent/Пример%20базовый%202026.pdf)
+Для запуска из Visual Studio откройте [решение App](wpf/App.slnx).
 
-В отчёте по возрасту кнопка **CSV** выгружает игроков выбранной команды или всех команд. Файл содержит ФИО, возраст, позицию, команду, тренера и отклонение от среднего возраста. Кодировка UTF-8, разделитель — точка с запятой.
+## Учебная база магазина SQLite
 
-## SQL Server
+Создайте отдельный файл ExamShop.db в редакторе SQLite и выполните sql/ExamShop.sql целиком. Скрипт пересоздаёт учебные таблицы и заполняет их исходными данными. [ExamShop.sql](sql/ExamShop.sql)
 
-1. Выполните [ExamShop.sql](sql/ExamShop.sql) в SSMS. При повторном запуске он пересоздаёт учебные таблицы и заменяет их содержимое исходными данными.
-2. Выполните [stock_by_manufacturer.sql](sql/stock_by_manufacturer.sql). Сводка по производителям: количество товарных позиций, число единиц на остатке и стоимость этих остатков.
+Затем выполните sql/stock_by_manufacturer.sql в том же файле базы.
 
-[Дополнения SQL](sql/upgrade.md) · [Материалы SQL Server](parent/SQL_Server3_1.pdf)
+[Дополнительный запрос](sql/stock_by_manufacturer.sql)
+
+[Примеры SQL и отличия от презентации](sql/upgrade.md)
+
+Исходные материалы: [пример WPF](parent/Пример%20базовый%202026.pdf) и [лекция SQL Server](parent/SQL_Server3_1.pdf). Лекция служит источником задания. Рабочие скрипты используют SQLite.
